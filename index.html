@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOLA Design Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: #080808;
+      background: #fff;
+      font-family: "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
+    }
+
+    .page {
+      width: 880px;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+      zoom: calc(100vw / 880px);
+    }
+
+    .display-type {
+      font-family: Impact, "Arial Narrow", "Arial Black", sans-serif;
+      font-weight: 900;
+    }
+
+    .button {
+      display: flex;
+      width: 168px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .5px;
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      height: 870px;
+      background: #fff;
+    }
+
+    .hero-header {
+      position: absolute;
+      top: 77px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 3px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+      margin-top: 51px;
+    }
+
+    .nav a {
+      color: #777;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .hero-main {
+      position: absolute;
+      top: 242px;
+      left: 84px;
+      display: grid;
+      grid-template-columns: 420px 254px;
+      column-gap: 41px;
+      width: 715px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      padding-top: 26px;
+      text-align: center;
+    }
+
+    .hero-copy h2 {
+      margin: 0;
+      font-size: 40px;
+      line-height: 1.28;
+      letter-spacing: 1px;
+    }
+
+    .hero-copy h2 span { display: block; }
+
+    .tagline {
+      margin: 20px 0 0;
+      font-size: 29px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .subtag {
+      margin: 17px 0 0;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .2px;
+    }
+
+    .portrait {
+      display: block;
+      width: 254px;
+      height: 261px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .about-band {
+      position: absolute;
+      top: 595px;
+      left: 0;
+      width: 100%;
+      height: 275px;
+      background: #f2f2f2;
+    }
+
+    .about-art {
+      position: absolute;
+      z-index: 1;
+      top: 530px;
+      left: 124px;
+      width: 219px;
+      height: 286px;
+      border-radius: 42px;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, .15);
+    }
+
+    .about-copy {
+      position: absolute;
+      z-index: 1;
+      top: 625px;
+      left: 372px;
+      width: 450px;
+    }
+
+    .about-copy h2 {
+      margin: 0 0 18px;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 29px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .about-copy p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .about-copy .button { margin-top: 23px; }
+
+    .skills {
+      position: relative;
+      height: 682px;
+      background: #fff;
+      padding-top: 54px;
+    }
+
+    .skills-inner {
+      width: 744px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .skills-copy {
+      margin: 23px 0 0 48px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .skills .section-title { margin-left: 48px; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 252px 229px 260px;
+      height: 350px;
+      margin-top: 48px;
+    }
+
+    .skill-card {
+      position: relative;
+      text-align: center;
+      padding-top: 39px;
+    }
+
+    .skill-card:first-child,
+    .skill-card:last-child {
+      background: #ebebeb;
+    }
+
+    .skill-card:first-child {
+      border-radius: 30px 0 0 30px;
+    }
+
+    .skill-card:nth-child(2) {
+      z-index: 1;
+      width: 256px;
+      margin-left: -27px;
+      border-radius: 30px;
+      background: #fff;
+    }
+
+    .skill-card:last-child {
+      border-radius: 30px;
+    }
+
+    .skill-number {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .skill-name {
+      margin: 25px 0 0;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .skill-icon {
+      display: block;
+      width: 112px;
+      height: 100px;
+      margin: 23px auto 0;
+    }
+
+    .book-icon {
+      background: url("picture/BOOK.png") center / 184% auto no-repeat;
+    }
+
+    .skill-description {
+      margin: 19px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .skills-button {
+      position: absolute;
+      top: 598px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .portfolio {
+      position: relative;
+      height: 967px;
+      background: #fff;
+    }
+
+    .portfolio-title {
+      position: absolute;
+      left: 51px;
+      margin: 0;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 8px;
+    }
+
+    .works-title { top: 218px; }
+    .blog-title { top: 761px; }
+
+    .work-backdrop,
+    .blog-backdrop {
+      position: absolute;
+      left: 166px;
+      width: 900px;
+      height: 120px;
+      border-radius: 65px;
+      background: #ededed;
+    }
+
+    .work-backdrop { top: 326px; }
+    .blog-backdrop { top: 822px; }
+
+    .work-grid {
+      position: absolute;
+      top: 84px;
+      left: 207px;
+      display: grid;
+      grid-template-columns: repeat(3, 219px);
+      gap: 18px;
+    }
+
+    .work-card {
+      position: relative;
+      width: 219px;
+      height: 323px;
+      overflow: hidden;
+      border-radius: 26px;
+      background: #f0f0f0;
+      box-shadow: 0 12px 14px rgba(0, 0, 0, .2);
+    }
+
+    .work-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-card:first-child img { object-position: center; }
+    .work-card:nth-child(2) img { object-position: center; }
+    .work-card:nth-child(3) img { object-position: center; }
+
+    .work-label {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 42px;
+      min-height: 54px;
+      padding: 8px 12px 6px;
+      border-radius: 30px 0 0 0;
+      background: rgba(55, 55, 55, .62);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .work-label strong { display: block; font-weight: 400; }
+    .work-label span { display: block; }
+
+    .works-button {
+      position: absolute;
+      top: 525px;
+      left: 349px;
+    }
+
+    .blog-grid {
+      position: absolute;
+      top: 646px;
+      left: 207px;
+      display: grid;
+      grid-template-columns: repeat(3, 227px);
+      gap: 22px;
+    }
+
+    .blog-card {
+      width: 227px;
+      height: 249px;
+      overflow: hidden;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 12px 14px rgba(0, 0, 0, .2);
+    }
+
+    .skill-card,
+    .work-card,
+    .blog-card {
+      transform-origin: center;
+      transition: transform 320ms ease;
+    }
+
+    .skill-grid:hover .skill-card:not(:hover),
+    .work-grid:hover .work-card:not(:hover),
+    .blog-grid:hover .blog-card:not(:hover),
+    .blog-grid:focus-within .blog-card:not(:focus-within) {
+      transform: scale(.82);
+    }
+
+    .skill-grid .skill-card:hover,
+    .work-grid .work-card:hover,
+    .blog-grid .blog-card:hover,
+    .blog-grid .blog-card:focus-within {
+      z-index: 2;
+      transform: scale(1.2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-card,
+      .work-card,
+      .blog-card {
+        transition: none;
+      }
+    }
+
+    .blog-logo {
+      width: 100%;
+      height: 179px;
+      overflow: hidden;
+      background: #2d2d2d;
+    }
+
+    .blog-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .blog-info {
+      position: relative;
+      height: 70px;
+      padding: 13px 20px 8px;
+    }
+
+    .blog-info strong {
+      display: block;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .blog-info span {
+      display: block;
+      margin-top: 6px;
+      color: #999;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    .blog-info a {
+      position: absolute;
+      right: 15px;
+      bottom: 10px;
+      color: #999;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+    }
+
+    .contact-area {
+      position: relative;
+      height: 613px;
+      background: #fff;
+    }
+
+    .contact-button {
+      position: absolute;
+      top: 56px;
+      left: 356px;
+    }
+
+    .contact-card {
+      position: absolute;
+      top: 180px;
+      left: 187px;
+      width: 524px;
+      height: 254px;
+      padding-top: 34px;
+      border-radius: 38px;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .contact-card p {
+      margin: 31px 0 28px;
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .contact-card .button {
+      width: 186px;
+      height: 41px;
+      margin: 0 auto;
+      font-size: 12px;
+    }
+
+    .footer {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 72px 0 22px;
+      background: #f2f2f2;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .social-links img {
+      display: block;
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+    }
+
+    .footer-logo {
+      text-align: right;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .footer-logo strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: 5px;
+    }
+
+    .footer-logo span {
+      display: block;
+      margin-top: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .footer-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38px;
+      height: 76px;
+      border-radius: 38px 0 0 0;
+      background: #292929;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="home">
+      <header class="hero-header">
+        <h1 class="logo display-type">LOLA</h1>
+        <nav class="nav">
+          <a href="#home">HOME</a>
+          <a href="#about">ABOUT</a>
+          <a href="#skills">SKILLS</a>
+          <a href="#works">WORKS</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+      </header>
+
+      <div class="hero-main">
+        <div class="hero-copy">
+          <h2 class="display-type"><span>DESIGN</span><span>[PORTFOLIO]</span></h2>
+          <p class="tagline">讓想法有形，讓設計有意義。</p>
+          <p class="subtag">Turning ideas into visual stories.</p>
+        </div>
+        <img class="portrait" src="picture/1000057417 (1).png" alt="LOLA 個人照片">
+      </div>
+
+      <div class="about-band"></div>
+      <img class="about-art" src="picture/1000058273.jpg" alt="Creative World 名片設計">
+      <div class="about-copy" id="about">
+        <h2>About Me</h2>
+        <p>你好，我是Lola！<br>目前就讀商業設計系，喜歡透過不同商業形式表達想法。平<br>時接觸平面設計、包裝設計與插畫，也喜歡不同風格，持續<br>累積自己的設計經驗。</p>
+        <a class="button" href="#about">MORE ABOUT ME</a>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="skills-inner">
+        <h2 class="section-title display-type">SKILLS</h2>
+        <p class="skills-copy">擅長運用不同的設計形式與視覺元素傳達想法，從概念發想到畫面呈現，持續探<br>索設計的可能性，打造兼具美感與實用性的作品。</p>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <h3 class="skill-number display-type">[01]</h3>
+            <h4 class="skill-name">平面設計</h4>
+            <svg class="skill-icon" viewBox="0 0 112 100" aria-hidden="true">
+              <rect x="6" y="12" width="100" height="72" rx="13" fill="none" stroke="#080808" stroke-width="2.5"/>
+              <rect x="16" y="20" width="80" height="58" rx="11" fill="none" stroke="#080808" stroke-width="2.5"/>
+            </svg>
+            <p class="skill-description">海報、Logo、視覺編<br>排與品牌識別設計</p>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-number display-type">[02]</h3>
+            <h4 class="skill-name">包裝設計</h4>
+            <svg class="skill-icon" viewBox="0 0 112 100" aria-hidden="true">
+              <path d="M56 5 98 28 56 52 14 28 56 5Z" fill="none" stroke="#080808" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M14 28v45l42 23V52M98 28v45L56 96" fill="none" stroke="#080808" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="m35 17 42 24" fill="none" stroke="#080808" stroke-width="2.5"/>
+            </svg>
+            <p class="skill-description">產品包裝、刀模結構<br>與視覺規劃</p>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-number display-type">[03]</h3>
+            <h4 class="skill-name">編輯設計</h4>
+            <span class="skill-icon book-icon" aria-hidden="true"></span>
+            <p class="skill-description">書籍編排、雜誌設計<br>與數位排版</p>
+          </article>
+        </div>
+      </div>
+      <a class="button skills-button" href="#works">SKILLS</a>
+    </section>
+
+    <section class="portfolio" id="works">
+      <div class="work-backdrop"></div>
+      <h2 class="portfolio-title works-title display-type">WORKS</h2>
+      <div class="work-grid">
+        <article class="work-card">
+          <img src="picture/penguin.png" alt="Penguins Editorial Design">
+          <div class="work-label"><strong>Editorial Design</strong><span>編輯設計</span></div>
+        </article>
+        <article class="work-card">
+          <img src="picture/culture.jpg" alt="日本復古美學摺頁設計">
+          <div class="work-label"><strong>Brochure Design</strong><span>摺頁設計</span></div>
+        </article>
+        <article class="work-card">
+          <img src="picture/japan girl.jpg" alt="Mori Style 平面設計">
+          <div class="work-label"><strong>Graphic Design</strong><span>平面設計</span></div>
+        </article>
+      </div>
+      <a class="button works-button" href="#blog">MORE WORKS</a>
+
+      <div class="blog-backdrop"></div>
+      <h2 class="portfolio-title blog-title display-type">SOCIAL<br>MEDIA</h2>
+      <div class="blog-grid" id="blog">
+        <article class="blog-card">
+          <div class="blog-logo"><img src="picture/threads.jpg.jpg" alt="Threads"></div>
+          <div class="blog-info"><strong>THREADS</strong><span>@oqiee_1</span><a href="#contact">Click here</a></div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-logo"><img src="picture/fb.jpg.jpg" alt="Facebook"></div>
+          <div class="blog-info"><strong>FACEBOOK</strong><span>@怨怒鵝</span><a href="#contact">Click here</a></div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-logo"><img src="picture/ig.jpg.jpg" alt="Instagram"></div>
+          <div class="blog-info"><strong>INSTAGRAM</strong><span>@oiieeeee.1028</span><a href="#contact">Click here</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-area" id="contact">
+      <a class="button contact-button" href="#contact">CONTACT</a>
+      <div class="contact-card">
+        <h2 class="display-type">CONTACT</h2>
+        <p>感謝你瀏覽我的作品集，如果對我的設計有興趣，<br>歡迎與我聯絡！</p>
+        <a class="button" href="mailto:hello@example.com">GET IN TOUCH</a>
+      </div>
+      <footer class="footer">
+        <div class="social-links">
+          <a href="#blog"><img src="picture/threads.jpg.jpg" alt="Threads"></a>
+          <a href="#blog"><img src="picture/fb.jpg.jpg" alt="Facebook"></a>
+          <a href="#blog"><img src="picture/ig.jpg.jpg" alt="Instagram"></a>
+        </div>
+        <div class="footer-logo"><strong>LOLA</strong><span>design.www</span></div>
+        <div class="footer-corner"></div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
